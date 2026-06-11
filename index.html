@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Connect-Jeune</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+
+<body>
+
+<!-- WELCOME -->
+<section id="welcome">
+  <h1>Connect-Jeune 🇧🇫</h1>
+  <p>Plateforme d’emploi, stage et formation</p>
+  <button onclick="go('lang')">Continuer</button>
+</section>
+
+<!-- LANGUE -->
+<section id="lang" class="hidden">
+  <h2>Choisir la langue</h2>
+  <button onclick="setLang('fr')">Français</button>
+  <button onclick="setLang('en')">English</button>
+</section>
+
+<!-- ROLE -->
+<section id="role" class="hidden">
+  <h2>Choisissez votre profil</h2>
+  <button onclick="go('enterprise')">👔 Entreprise</button>
+  <button onclick="go('user')">👤 Utilisateur</button>
+</section>
+
+<!-- ENTREPRISE -->
+<section id="enterprise" class="hidden">
+  <h2>Espace Entreprise</h2>
+
+  <input id="e_name" placeholder="Nom entreprise"/>
+  <input id="e_email" placeholder="Email"/>
+  <input id="e_city" placeholder="Localisation"/>
+  <input id="e_pass" type="password" placeholder="Mot de passe"/>
+
+  <button onclick="registerEnterprise()">Créer compte</button>
+
+  <hr/>
+
+  <h3>Publier une offre</h3>
+
+  <select id="type">
+    <option>Emploi</option>
+    <option>Stage</option>
+    <option>Formation</option>
+  </select>
+
+  <input id="title" placeholder="Titre"/>
+  <input id="skills" placeholder="Compétences requises"/>
+  <input id="city" placeholder="Ville"/>
+  <input id="salary" placeholder="Salaire"/>
+  <textarea id="desc" placeholder="Description"></textarea>
+
+  <button onclick="publish()">Publier</button>
+
+  <div id="list"></div>
+</section>
+
+<!-- USER -->
+<section id="user" class="hidden">
+  <h2>Espace Utilisateur</h2>
+
+  <input id="u_name" placeholder="Nom"/>
+  <input id="u_email" placeholder="Email"/>
+  <input id="u_city" placeholder="Ville"/>
+  <input id="u_skills" placeholder="Compétences"/>
+  <input id="u_pass" type="password" placeholder="Mot de passe"/>
+
+  <button onclick="registerUser()">Créer compte</button>
+
+  <hr/>
+
+  <h3>Offres recommandées</h3>
+  <div id="feed"></div>
+</section>
+
+<script src="storage.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
